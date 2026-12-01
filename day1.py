@@ -15,6 +15,7 @@ for number in numbers:
         boxes.update({str(number): 1})
 
 max = [[0, 0], [0, 0], [0, 0]]
+min = [[1000000, 0], [1000000, 0], [1000000, 0]]
 
 for box in boxes:
     for i in range(3):
@@ -22,13 +23,24 @@ for box in boxes:
             max.insert(i, [boxes[box], box])
             max.pop(-1)
             break
+    for i in range(3):
+        if boxes[box] < min[i][0]:
+            min.insert(i, [boxes[box], box])
+            min.pop(-1)
+            break
 
-solution = 1
+solution0 = 1
+solution1 = 1
 for item in max:
     print(f"ID: {item[1]}\tCount: {item[0]}")
-    solution *= int(item[1])
+    solution0 *= int(item[1])
 
-print(solution)
+for item in min:
+    print(f"ID: {item[1]}\tCount: {item[0]}")
+    solution1 *= int(item[1])
+
+print(f"Solution 0: {solution0}")
+print(f"Solution 1: {solution1}")
 
 endTime = int(time.time_ns())
 
