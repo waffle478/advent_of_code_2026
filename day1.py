@@ -1,3 +1,7 @@
+import time
+
+startTime = int(time.time_ns())
+
 input = open("day1.input")
 
 numbers = input.read().split('\n')[:-1]
@@ -25,3 +29,7 @@ for item in max:
     solution *= int(item[1])
 
 print(solution)
+
+endTime = int(time.time_ns())
+
+print(f"Took: {(endTime - startTime)/1000} us")
